@@ -1,5 +1,16 @@
 # Validation — 2026-12-17
 
+## Native Home Assistant API
+
+- Replaced MQTT with the native encrypted ESPHome API; removed MQTT sensor
+  options and MQTT credentials from the example secrets file.
+- ESPHome 2025.9.3 configuration validation and C++ source generation: passed
+  using the GitHub component source and a temporary random API key.
+- Generated source contains the native API server and no MQTT client.
+- Full firmware compilation and hardware validation: not performed.
+
+## GitHub source update
+
 - GitHub source validation: passed. An isolated copy of `orno.yaml` with
   placeholder secrets cloned `https://github.com/direk/orno-sniffer`, branch
   `main`, and loaded `components/orno_sniffer` without a local components folder.

@@ -55,7 +55,7 @@ void OrnoSniffer::loop() {
 }
 
 void OrnoSniffer::update() {
-  // Raw frame diagnostics are available through MQTT logs, no USB required.
+  // Raw frame diagnostics are available through ESPHome API logs.
   if (have_frame_) {
     ESP_LOGD(TAG, "Packets=%u malformed=%s accepted=%lu rejected=%lu tail=%s",
              last_frame_.packets, YESNO(last_frame_.malformed),

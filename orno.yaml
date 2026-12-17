@@ -26,19 +26,10 @@ ota:
   - platform: esphome
     password: !secret ota_password
 
-# MQTT is the only Home Assistant transport; no api or web_server needed.
-mqtt:
-  broker: !secret mqtt_broker
-  username: !secret mqtt_username
-  password: !secret mqtt_password
-  discovery: true
-  discover_ip: false
-  discovery_unique_id_generator: mac
-  topic_prefix: orno_wat_408
-  log_topic:
-    topic: orno_wat_408/debug
-    level: DEBUG
-    retain: false
+# Native encrypted connection to Home Assistant.
+api:
+  encryption:
+    key: !secret api_encryption_key
 
 sensor:
   - platform: orno_sniffer
@@ -56,12 +47,8 @@ sensor:
     power_scale: 1.0
     voltage:
       name: Voltage
-      state_topic: orno_wat_408/voltage
-      expire_after: 20s
     power:
       name: Power
-      state_topic: orno_wat_408/power
-      expire_after: 20s
 
 # After validating the power reading, you can add an ESPHome integration
 # sensor or a Home Assistant Integral helper to estimate energy in kWh.
