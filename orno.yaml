@@ -1,0 +1,67 @@
+esphome:
+  name: orno-wat-408
+  friendly_name: ORNO WAT 408
+
+esp8266:
+  # Example for an ESP-12E/F module with 4 MB flash. Change for your board.
+  board: esp12e
+  restore_from_flash: false
+
+external_components:
+  - source:
+      type: git
+      url: https://github.com/direk/orno-sniffer
+      ref: main
+    components: [orno_sniffer]
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+logger:
+  level: DEBUG
+  baud_rate: 0  # No serial output on GPIO1/GPIO3.
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+# MQTT is the only Home Assistant transport; no api or web_server needed.
+mqtt:
+  broker: !secret mqtt_broker
+  username: !secret mqtt_username
+  password: !secret mqtt_password
+  discovery: true
+  discover_ip: false
+  discovery_unique_id_generator: mac
+  topic_prefix: orno_wat_408
+  log_topic:
+    topic: orno_wat_408/debug
+    level: DEBUG
+    retain: false
+
+sensor:
+  - platform: orno_sniffer
+    id: meter
+    update_interval: 5s
+    clock_inverted: false
+    data_inverted: false
+    invert_power_bytes: false
+    validate_status: true
+    minimum_packets: 60
+    sync_us: 1000
+    gap_us: 10000
+    stale_after: 15s
+    voltage_scale: 1.0
+    power_scale: 1.0
+    voltage:
+      name: Voltage
+      state_topic: orno_wat_408/voltage
+      expire_after: 20s
+    power:
+      name: Power
+      state_topic: orno_wat_408/power
+      expire_after: 20s
+
+# After validating the power reading, you can add an ESPHome integration
+# sensor or a Home Assistant Integral helper to estimate energy in kWh.
