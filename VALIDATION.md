@@ -1,5 +1,16 @@
 # Validation — 2026-12-17
 
+- GitHub source validation: passed. An isolated copy of `orno.yaml` with
+  placeholder secrets cloned `https://github.com/direk/orno-sniffer`, branch
+  `main`, and loaded `components/orno_sniffer` without a local components folder.
+- ESPHome 2025.9.3 C++ source generation from that GitHub source: passed.
+- Native C++ synthetic protocol tests rerun locally: passed with
+  `-std=c++17 -Wall -Wextra -Werror`.
+- A full firmware build and hardware tests were not run during the GitHub
+  source update. The earlier validation results below remain historical.
+
+## Earlier package validation
+
 - ESPHome 2025.9.3 configuration validation: passed using placeholder secrets.
 - ESPHome C++ source generation: passed, including the external component
   configuration and copying its C++ headers into the generated project.
