@@ -32,6 +32,22 @@ api:
   encryption:
     key: !secret api_encryption_key
 
+# Test heartbeat: typical ESP-12E DevKit onboard LED is active-low on GPIO2.
+# Confirm the pin for your board; do not share it with either sniffer input.
+output:
+  - platform: gpio
+    id: test_led
+    pin:
+      number: GPIO2
+      inverted: true
+
+interval:
+  - interval: 2s
+    then:
+      - output.turn_on: test_led
+      - delay: 100ms
+      - output.turn_off: test_led
+
 sensor:
   - platform: orno_sniffer
     id: meter

@@ -51,6 +51,18 @@ comparing measurements with the display are required before relying on it.
    installation; its web updater is not assumed to accept an ESPHome image.
    Once ESPHome is installed, subsequent updates can use ESPHome OTA.
 
+## Test LED
+
+The example YAML flashes the onboard LED for 100 ms every 2 seconds, even
+without Wi-Fi, a Home Assistant connection, or valid meter frames. This is
+only a firmware heartbeat, not confirmation that the meter decoder works.
+The automation delay is non-blocking.
+
+It assumes an active-low LED on GPIO2, typical of ESP-12E DevKit boards.
+Confirm your board's LED pin and change `output` → `pin` → `number` if needed.
+Do not use the LED GPIO as `data_pin` or `clock_pin`. To disable the test,
+remove both the `output` and `interval` blocks.
+
 ## Electrical precautions
 
 The meter's internal power and signal ground may be at mains potential.

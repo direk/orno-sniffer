@@ -1,5 +1,12 @@
 # Validation
 
+## LED heartbeat — 2026-12-18
+
+- Added a GPIO2 active-low output with a 100 ms pulse every 2 seconds using
+  ESPHome interval actions and a non-blocking delay.
+- Full ESP8266 `esp12e` firmware build on ESPHome 2026.12.1: passed.
+- Actual onboard LED pin/polarity and blinking have not been verified on hardware.
+
 ## YAML GPIO configuration — 2026-12-18
 
 - Added `data_pin` and `clock_pin` under the sensor configuration. Defaults
