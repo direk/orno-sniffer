@@ -16,6 +16,9 @@ comparing measurements with the display are required before relying on it.
    The YAML downloads `orno_sniffer` from the `main` branch of
    https://github.com/direk/orno-sniffer. ESPHome expects the component at
    `components/orno_sniffer` in that repository.
+   Keep `refresh: 0s` under the external source while testing so ESPHome fetches
+   fixes from `main` on each build. If you copied an older YAML, add this option
+   and run **Clean Build Files** in Device Builder before rebuilding.
 2. Edit `components/orno_sniffer/pins.h` in that repository and push the change
    before compiling:
 

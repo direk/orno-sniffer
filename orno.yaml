@@ -13,6 +13,7 @@ external_components:
       url: https://github.com/direk/orno-sniffer
       ref: main
     components: [orno_sniffer]
+    refresh: 0s  # Fetch fixes from main on each validation/build.
 
 wifi:
   ssid: !secret wifi_ssid

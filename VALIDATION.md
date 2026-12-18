@@ -1,4 +1,19 @@
-# Validation — 2026-12-17
+# Validation
+
+## ESPHome 2026.12.1 compatibility — 2026-12-18
+
+- Replaced the version-dependent `format_hex_pretty` call with a fixed
+  72-byte stack buffer for the 24-byte frame tail.
+- Full ESP8266 firmware compilation with ESPHome 2026.12.1 and board `esp12e`:
+  passed, including C++ compilation, linking, and firmware BIN generation.
+  Used the local component under test and placeholder Wi-Fi/OTA secrets plus
+  a temporary random API key; no device was flashed.
+- RAM: 29,204 / 81,920 bytes; flash: 370,404 / 1,044,464 bytes.
+- Native synthetic protocol tests: passed with C++17 and warnings as errors.
+- Added `refresh: 0s` to the example so GitHub fixes are fetched on each build.
+- Hardware validation has not been performed.
+
+## Validation — 2026-12-17
 
 ## Native Home Assistant API
 

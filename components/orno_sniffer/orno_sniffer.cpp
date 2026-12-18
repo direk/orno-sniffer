@@ -57,10 +57,18 @@ void OrnoSniffer::loop() {
 void OrnoSniffer::update() {
   // Raw frame diagnostics are available through ESPHome API logs.
   if (have_frame_) {
+    // Keep formatting independent of ESPHome's version-specific hex helpers.
+    static constexpr char HEX_DIGITS[] = "0123456789ABCDEF";
+    char tail_hex[sizeof(last_frame_.tail) * 3];
+    for (size_t i = 0; i < sizeof(last_frame_.tail); ++i) {
+      tail_hex[i * 3] = HEX_DIGITS[last_frame_.tail[i] >> 4];
+      tail_hex[i * 3 + 1] = HEX_DIGITS[last_frame_.tail[i] & 0x0F];
+      tail_hex[i * 3 + 2] = i + 1 == sizeof(last_frame_.tail) ? '\0' : '.';
+    }
     ESP_LOGD(TAG, "Packets=%u malformed=%s accepted=%lu rejected=%lu tail=%s",
              last_frame_.packets, YESNO(last_frame_.malformed),
              (unsigned long) accepted_, (unsigned long) rejected_,
-             format_hex_pretty(last_frame_.tail, 24).c_str());
+             tail_hex);
     have_frame_ = false;
   } else {
     ESP_LOGD(TAG, "No new frames; accepted=%lu rejected=%lu",
