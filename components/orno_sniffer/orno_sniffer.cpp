@@ -16,16 +16,16 @@ void IRAM_ATTR OrnoSniffer::gpio_intr_(OrnoSniffer *arg) {
   // One register read samples both signals. Never log, allocate, wait, publish,
   // or perform floating point arithmetic from this interrupt handler.
   const uint32_t pins = GPI;
-  const bool high = bool(pins & (1UL << ESP_SCK)) != arg->clock_inverted_;
-  const bool data = bool(pins & (1UL << ESP_SDO)) != arg->data_inverted_;
+  const bool high = bool(pins & arg->clock_mask_) != arg->clock_inverted_;
+  const bool data = bool(pins & arg->data_mask_) != arg->data_inverted_;
   arg->capture_.edge(esphome::micros(), high, data);
 }
 
 void OrnoSniffer::setup() {
   // Passive inputs only. No pullups and no SPI clock output.
-  pinMode(ESP_SDO, INPUT);
-  pinMode(ESP_SCK, INPUT);
-  attachInterruptArg(digitalPinToInterrupt(ESP_SCK),
+  pinMode(data_pin_, INPUT);
+  pinMode(clock_pin_, INPUT);
+  attachInterruptArg(digitalPinToInterrupt(clock_pin_),
                      reinterpret_cast<void (*)(void *)>(gpio_intr_), this, CHANGE);
 }
 
@@ -89,7 +89,7 @@ void OrnoSniffer::update() {
 }
 
 void OrnoSniffer::dump_config() {
-  ESP_LOGCONFIG(TAG, "ORNO experimental passive sniffer: SDO=GPIO%d SCK=GPIO%d", ESP_SDO, ESP_SCK);
+  ESP_LOGCONFIG(TAG, "ORNO experimental passive sniffer: SDO=GPIO%d SCK=GPIO%d", data_pin_, clock_pin_);
   ESP_LOGCONFIG(TAG, "Clock inverted=%s data inverted=%s power bytes inverted=%s status check=%s",
                 YESNO(clock_inverted_), YESNO(data_inverted_), YESNO(invert_power_), YESNO(validate_status_));
   ESP_LOGCONFIG(TAG, "Minimum packets=%u sync=%luus gap=%luus",

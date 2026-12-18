@@ -19,18 +19,24 @@ comparing measurements with the display are required before relying on it.
    Keep `refresh: 0s` under the external source while testing so ESPHome fetches
    fixes from `main` on each build. If you copied an older YAML, add this option
    and run **Clean Build Files** in Device Builder before rebuilding.
-2. Edit `components/orno_sniffer/pins.h` in that repository and push the change
-   before compiling:
+2. Set the input GPIOs directly under the `orno_sniffer` sensor in `orno.yaml`:
 
-   ```cpp
-   #define ESP_SDO 5  // replace with your actual data GPIO
-   #define ESP_SCK 4  // replace with your actual clock GPIO
+   ```yaml
+   sensor:
+     - platform: orno_sniffer
+       data_pin: GPIO5
+       clock_pin: GPIO4
+       # Keep the remaining sensor options, voltage and power from orno.yaml.
    ```
 
-   Defaults are examples, not a recovered pinout. Use GPIO numbers rather
-   than board D-labels. GPIO16 cannot provide the required interrupt.
-   GPIO6–11 normally connect to flash and are rejected. GPIO0/2/15 affect
-   boot mode; GPIO1/3 are UART pins and the boot ROM can still use them.
+   The defaults (GPIO5 for data, GPIO4 for clock) preserve older YAML files,
+   but are examples, not a recovered pinout. Use your actual GPIO numbers.
+   No C++ file edits are needed. Both pins are passive inputs without pullups;
+   use `data_inverted` / `clock_inverted` for signal inversion.
+   GPIO16 cannot provide the required interrupt. GPIO6–11 normally connect
+   to flash and are rejected, as is using the same GPIO for both signals.
+   GPIO0/2/15 affect boot mode; GPIO1/3 are UART pins and the boot ROM can
+   still use them.
 3. Set `esp8266.board` in `orno.yaml` for the actual ESP module and flash
    capacity. `esp12e` is only an example (4 MB module).
 4. Validate and build with ESPHome 2025.9.3 or later:
@@ -147,6 +153,14 @@ Utility Meter helper. Missing measurements create gaps in that estimate;
 it will not reproduce the meter's historical total.
 
 ## Offline test
+
+Validate the YAML pin options with ESPHome installed:
+
+```sh
+python tests/pin_config_test.py
+```
+
+Run the standalone capture/decoder tests:
 
 ```sh
 c++ -std=c++17 -Wall -Wextra -Werror tests/protocol_test.cpp -o /tmp/orno_protocol_test

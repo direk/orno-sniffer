@@ -1,5 +1,18 @@
 # Validation
 
+## YAML GPIO configuration — 2026-12-18
+
+- Added `data_pin` and `clock_pin` under the sensor configuration. Defaults
+  remain GPIO5/GPIO4 for compatibility with existing YAML files.
+- Ten ESPHome configuration cases passed: defaults, custom GPIO12/GPIO14,
+  duplicate pins, GPIO16 on either input, flash GPIO6/GPIO9, negative pin,
+  analog-only pin and an attempted output-mode pin configuration.
+- Full ESP8266 firmware build on ESPHome 2026.12.1 passed with custom
+  GPIO12/GPIO14. Generated code sets both requested pins; ISR masks are
+  computed outside the interrupt handler and both pins remain passive inputs.
+- RAM: 29,212 / 81,920 bytes; flash: 370,484 / 1,044,464 bytes.
+- Used temporary placeholder secrets; no device was flashed or tested.
+
 ## ESPHome 2026.12.1 compatibility — 2026-12-18
 
 - Replaced the version-dependent `format_hex_pretty` call with a fixed

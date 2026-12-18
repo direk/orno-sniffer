@@ -1,7 +1,6 @@
 #pragma once
 #include "esphome/core/component.h"
 #include "esphome/components/sensor/sensor.h"
-#include "pins.h"
 #include "protocol.h"
 
 namespace esphome { namespace orno_sniffer {
@@ -15,6 +14,8 @@ class OrnoSniffer : public PollingComponent {
   float get_setup_priority() const override { return setup_priority::DATA; }
   void set_voltage_sensor(sensor::Sensor *sensor) { voltage_sensor_ = sensor; }
   void set_power_sensor(sensor::Sensor *sensor) { power_sensor_ = sensor; }
+  void set_data_pin(uint8_t pin) { data_pin_ = pin; data_mask_ = 1UL << pin; }
+  void set_clock_pin(uint8_t pin) { clock_pin_ = pin; clock_mask_ = 1UL << pin; }
   void set_clock_inverted(bool v) { clock_inverted_ = v; }
   void set_data_inverted(bool v) { data_inverted_ = v; }
   void set_invert_power_bytes(bool v) { invert_power_ = v; }
@@ -29,6 +30,8 @@ class OrnoSniffer : public PollingComponent {
  protected:
   static void gpio_intr_(OrnoSniffer *arg);
   Capture capture_;
+  uint8_t data_pin_{5}, clock_pin_{4};
+  uint32_t data_mask_{1UL << 5}, clock_mask_{1UL << 4};
   sensor::Sensor *voltage_sensor_{nullptr};
   sensor::Sensor *power_sensor_{nullptr};
   Frame last_frame_{};

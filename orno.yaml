@@ -35,6 +35,8 @@ api:
 sensor:
   - platform: orno_sniffer
     id: meter
+    data_pin: GPIO5   # Example: set to your actual data GPIO.
+    clock_pin: GPIO4  # Example: set to your actual clock GPIO.
     update_interval: 5s
     clock_inverted: false
     data_inverted: false
